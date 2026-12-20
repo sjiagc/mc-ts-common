@@ -1,5 +1,5 @@
-"""Draws the 16x16 icon of the recipe book's TS tab: the letters "TS" in gold, with serifs, a soft highlight on top
-and a dark brown outline so they read on the tab's grey.
+"""Draws the 16x16 icon of the recipe book's TS tab: the letters "TS" in lime, with serifs, a soft highlight on top
+and a dark green outline so they read on the tab's grey.
 
 It is also the mod's logo in the mod list: the same pixels scaled up LOGO_SCALE times.
 
@@ -14,17 +14,17 @@ import zlib
 W = H = 16
 LOGO_SCALE = 16
 CLEAR = (0, 0, 0, 0)
-OUTLINE = (74, 40, 16, 255)
-# Gold, light at the top of the letters and deeper towards the bottom
-GOLD = [
-    (255, 236, 150, 255),  # highlight
-    (255, 214, 92, 255),
-    (246, 186, 52, 255),
-    (222, 150, 34, 255),
-    (190, 118, 24, 255),
+OUTLINE = (24, 56, 12, 255)
+# Lime, light at the top of the letters and deeper towards the bottom
+LIME = [
+    (226, 255, 160, 255),  # highlight
+    (186, 250, 82, 255),
+    (148, 228, 44, 255),
+    (112, 196, 28, 255),
+    (80, 156, 20, 255),
 ]
 
-# The letter shapes, X = gold. T: a top bar with serifs that dip at both ends, a stem and a footed base.
+# The letter shapes, X = lime. T: a top bar with serifs that dip at both ends, a stem and a footed base.
 # S: a round S with a terminal on its top right and bottom left.
 LETTERS = [
     "................",
@@ -60,15 +60,15 @@ for y in range(H):
         if any(0 <= y + dy < H and 0 <= x + dx < W and fill[y + dy][x + dx]
                for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
             img[y][x] = OUTLINE
-# Letters: a vertical gold gradient, with the top edge of each stroke picked out in the highlight colour
+# Letters: a vertical lime gradient, with the top edge of each stroke picked out in the highlight colour
 for y in range(H):
     for x in range(W):
         if not fill[y][x]:
             continue
-        shade = 1 + round((y - top) / max(1, bottom - top) * (len(GOLD) - 2))
+        shade = 1 + round((y - top) / max(1, bottom - top) * (len(LIME) - 2))
         if y == 0 or not fill[y - 1][x]:
             shade = 0
-        img[y][x] = GOLD[shade]
+        img[y][x] = LIME[shade]
 
 
 def write_png(path, rows):

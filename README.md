@@ -4,7 +4,7 @@ A NeoForge library mod for Minecraft 26.3 with parts shared by TS mods (mod ID `
 
 ## What it adds
 
-- **The TS tab** in the crafting recipe book (crafting table and inventory), after vanilla's tabs, with a gold "TS" icon. The search tab shows its recipes too.
+- **The TS tab** in the crafting recipe book (crafting table and inventory), after vanilla's tabs, with a lime "TS" icon. The search tab shows its recipes too.
 - **`ts:crafting_shaped`**, a vanilla shaped crafting recipe that shows in the TS tab instead of one of vanilla's tabs. It crafts exactly like a shaped recipe, and the recipe book lays its ingredients out in their shape.
 - **`ts:ts`**, the recipe book category behind the tab, and an item of the same ID, named "TS", that's only the tab's icon. It isn't in any creative tab.
 - **The TS advancement tab**: its root, `ts:root`, is titled "TS", has the TS icon and the tab background `ts:background/advancement`. Players earn it on their first tick in a world, without a toast or chat message, so the tab is always there.
@@ -57,7 +57,7 @@ and in its `neoforge.mods.toml`, a required dependency on `ts_common`. After cha
 - **The tab:** vanilla's crafting tabs are the constant `CraftingRecipeBookComponent.TABS`. The access transformer (`META-INF/accesstransformer.cfg`) makes it public and non-final, and `TsRecipeBookTab` appends the TS tab on the first `ClientPlayerNetworkEvent.LoggingIn`. It can't happen at client setup: the tab list holds item stacks, which can't be made before item components are bound.
 - **Search tab:** `RegisterRecipeBookSearchCategoriesEvent` replaces the crafting search tab's list with vanilla's four categories plus TS.
 - **Access transformer:** it also makes `ShapedRecipe.result` public, so `TsShapedRecipe` can copy a shaped recipe.
-- **Icon:** `tools/gen_ts_icon.py` draws `assets/ts/textures/item/ts.png`: gold serif letters "TS" with a highlight on top and a dark brown outline. It also writes the mod-list logo `ts_common.png`, the same icon scaled up to 256×256 (`iconFile` in `neoforge.mods.toml`). Run `python tools/gen_ts_icon.py` from the project root after editing `LETTERS`.
+- **Icon:** `tools/gen_ts_icon.py` draws `assets/ts/textures/item/ts.png`: lime serif letters "TS" with a highlight on top and a dark green outline. It also writes the mod-list logo `ts_common.png`, the same icon scaled up to 256×256 (`iconFile` in `neoforge.mods.toml`). Run `python tools/gen_ts_icon.py` from the project root after editing `LETTERS`.
 
 ## Building
 
