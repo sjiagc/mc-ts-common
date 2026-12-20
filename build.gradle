@@ -17,7 +17,7 @@ repositories {
 
 base {
     // The jar is ts-common-<version>.jar, and the Maven artifact ts.mc.common:ts-common:<version>.
-    archivesName = mod_name
+    archivesName = mod_artifact_id
 }
 
 // Mojang ships Java 25 to end users in 26.3, so mods should target Java 25.
@@ -71,7 +71,7 @@ neoForge.ideSyncTask generateModMetadata
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            artifactId = mod_name
+            artifactId = mod_artifact_id
             from components.java
         }
     }

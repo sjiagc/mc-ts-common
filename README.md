@@ -1,4 +1,4 @@
-# ts-common
+# TS Common
 
 A NeoForge library mod for Minecraft 26.3 with parts shared by TS mods (mod ID `ts_common`). Mods that use it, such as Floating Base, need it installed on both the client and the server.
 
@@ -65,4 +65,4 @@ and in its `neoforge.mods.toml`, a required dependency on `ts_common`. After cha
 |---|---|
 | `./gradlew build` | Builds `build/libs/ts-common-1.0.0-26.3.jar` |
 | `./gradlew publish` | Builds it and puts it in `../mvn-repo` for other mods |
-| `./gradlew runClient` | Starts a game with only ts-common |
+| `./gradlew runClient` | Starts a game with only TS Common |
