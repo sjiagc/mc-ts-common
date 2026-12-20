@@ -1,0 +1,32 @@
+modLoader="javafml" #mandatory
+loaderVersion="[1,)" #mandatory
+license="${mod_license}"
+
+[[mods]] #mandatory
+modId="${mod_id}" #mandatory
+version="${mod_version}" #mandatory
+displayName="${mod_name}" #mandatory
+# The square icon in the mod list: the TS tab's icon, scaled up; drawn by tools/gen_ts_icon.py.
+# No blur, so the pixel art stays sharp. (logoFile is deprecated; it is now only the wide banner.)
+iconFile="ts_common.png"
+iconBlur=false
+description='''
+Shared parts for TS mods: a TS tab in the crafting recipe book, and a shaped recipe type that shows in it.
+'''
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="[${neo_version},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
