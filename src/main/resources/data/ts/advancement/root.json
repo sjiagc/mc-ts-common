@@ -1,0 +1,26 @@
+{
+  "criteria": {
+    "joined": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "ts:background/advancement",
+    "description": {
+      "translate": "advancements.ts.root.descr"
+    },
+    "icon": {
+      "id": "ts:ts"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.ts.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "joined"
+    ]
+  ]
+}

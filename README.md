@@ -7,6 +7,7 @@ A NeoForge library mod for Minecraft 26.3 with parts shared by TS mods (mod ID `
 - **The TS tab** in the crafting recipe book (crafting table and inventory), after vanilla's tabs, with a gold "TS" icon. The search tab shows its recipes too.
 - **`ts:crafting_shaped`**, a vanilla shaped crafting recipe that shows in the TS tab instead of one of vanilla's tabs. It crafts exactly like a shaped recipe, and the recipe book lays its ingredients out in their shape.
 - **`ts:ts`**, the recipe book category behind the tab, and an item of the same ID, named "TS", that's only the tab's icon. It isn't in any creative tab.
+- **The TS advancement tab**: its root, `ts:root`, is titled "TS", has the TS icon and the tab background `ts:background/advancement`. Players earn it on their first tick in a world, without a toast or chat message, so the tab is always there.
 
 ## Putting a mod's recipes in the TS tab
 
@@ -20,6 +21,19 @@ shaped(RecipeCategory.MISC, MyItems.THING.get())
 ```
 
 Shaped recipes saved through it become `ts:crafting_shaped`. Other recipes pass through unchanged.
+
+## Putting a mod's advancements in the TS tab
+
+Make the mod's top advancement a child of the TS root instead of a root of its own. `TsAdvancements.root()` is a stand-in holder for `ts:root` to pass as the parent (the builder only uses its ID):
+
+```java
+Advancement.Builder.advancement()
+        .parent(TsAdvancements.root())
+        .display(MyItems.THING.get(), title, description, AdvancementType.TASK, true, true, false)
+        // ...
+```
+
+Its own children stay under it as before. Only a root's background is drawn, so a child doesn't need one.
 
 ## Using it from another mod's build
 

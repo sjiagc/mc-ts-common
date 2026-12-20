@@ -7,7 +7,8 @@ import ts.mc.common.recipe.TsRecipes;
 /**
  * ts-common: shared parts for TS mods. It adds the TS tab to the crafting recipe book and a shaped recipe type,
  * ts:crafting_shaped, whose recipes show in it. A mod puts its recipes there by saving them through
- * {@link ts.mc.common.data.TsRecipeOutput} in its data generator.
+ * {@link ts.mc.common.data.TsRecipeOutput} in its data generator. It also adds the TS advancement tab, whose root
+ * is {@link ts.mc.common.advancement.TsAdvancements#ROOT}.
  */
 @Mod(TsCommon.MODID)
 public class TsCommon {
