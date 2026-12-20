@@ -38,3 +38,6 @@ run-server/
 run-client2/
 !**/src/**/run/
 **/src/generated/**/.cache/
+
+### Local overrides of gradle.properties ###
+local.properties

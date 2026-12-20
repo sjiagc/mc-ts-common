@@ -66,3 +66,5 @@ and in its `neoforge.mods.toml`, a required dependency on `ts_common`. After cha
 | `./gradlew build` | Builds `build/libs/ts-common-1.0.0-26.3.jar` |
 | `./gradlew publish` | Builds it and puts it in `../mvn-repo` for other mods |
 | `./gradlew runClient` | Starts a game with only TS Common |
+
+`publish` writes to `mvn_repo` in `gradle.properties`, `../mvn-repo` by default. To change a setting for your checkout only, put it in `local.properties` (not in git), for example `mvn_repo=D:/maven/ts`; any key there overrides the one in `gradle.properties`.
