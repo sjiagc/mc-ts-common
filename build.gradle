@@ -25,7 +25,7 @@ repositories {
 }
 
 base {
-    // The jar is ts-common-<version>.jar, and the Maven artifact ts.mc.common:ts-common:<version>.
+    // The jar is ts_common-<version>.jar, and the Maven artifact ts.mc.common:ts_common:<version>.
     archivesName = mod_artifact_id
 }
 

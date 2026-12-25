@@ -17,7 +17,7 @@ public final class TsAdvancements {
 
     /**
      * A stand-in for ts:root, to pass to {@code Advancement.Builder.parent(AdvancementHolder)} in a mod's
-     * advancement data generator. The builder only uses its ID; the real root is ts-common's root.json. (The
+     * advancement data generator. The builder only uses its ID; the real root is ts_common's root.json. (The
      * builder's {@code parent(Identifier)} is marked for removal.)
      */
     public static AdvancementHolder root() {

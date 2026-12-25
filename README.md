@@ -45,11 +45,11 @@ repositories {
 }
 
 dependencies {
-    implementation "ts.mc.common:ts-common:1.0.0-26.3"
+    implementation "ts.mc.common:ts_common:1.0.0-26.3"
 }
 ```
 
-and in its `neoforge.mods.toml`, a required dependency on `ts_common`. After changing ts-common, run `./gradlew publish` here again, then rebuild the other mod.
+and in its `neoforge.mods.toml`, a required dependency on `ts_common`. After changing ts_common, run `./gradlew publish` here again, then rebuild the other mod.
 
 ## How it works
 
@@ -63,7 +63,7 @@ and in its `neoforge.mods.toml`, a required dependency on `ts_common`. After cha
 
 | Command | What it does |
 |---|---|
-| `./gradlew build` | Builds `build/libs/ts-common-1.0.0-26.3.jar` |
+| `./gradlew build` | Builds `build/libs/ts_common-1.0.0-26.3.jar` |
 | `./gradlew publish` | Builds it and puts it in `../mvn-repo` for other mods |
 | `./gradlew runClient` | Starts a game with only TS Common |
 

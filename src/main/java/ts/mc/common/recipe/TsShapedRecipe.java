@@ -21,7 +21,7 @@ public class TsShapedRecipe extends ShapedRecipe {
             ShapedRecipe.STREAM_CODEC.map(TsShapedRecipe::new, recipe -> recipe);
     public static final RecipeSerializer<TsShapedRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
-    /** The same recipe, shown in the TS tab. ({@code result} is opened up by ts-common's access transformer.) */
+    /** The same recipe, shown in the TS tab. ({@code result} is opened up by ts_common's access transformer.) */
     public TsShapedRecipe(ShapedRecipe recipe) {
         super(new Recipe.CommonInfo(recipe.showNotification()), new CraftingRecipe.CraftingBookInfo(recipe.category(), recipe.group()),
                 recipe.pattern, recipe.result);
